@@ -165,51 +165,25 @@
 <script src="app.js?v=languages-2"></script>
 <script src="immersive.js"></script>
   
-<!-- FoxPhantom203 Secret Easter Egg #1 -->
-<div id="secret-linux" style="
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:999999;
-  background:#080808;
-">
-  <button id="close-linux" style="
-    position:absolute;
-    top:12px;
-    right:16px;
-    z-index:2;
-    padding:12px 20px;
-    cursor:pointer;
-  ">✕ Close Easter Egg</button>
-
-  <iframe
-    src="https://distrosea.com/view/ubuntu/"
-    title="Secret Ubuntu Linux Desktop"
-    style="width:100%;height:100%;border:0;"
-    allowfullscreen>
-  </iframe>
-</div>
-
+<!-- FoxPhantom203 Secret Easter Egg #1: direct DistroSea redirect -->
 <script>
 (() => {
-  const secret = document.getElementById("secret-linux");
-  const close = document.getElementById("close-linux");
+  const DISTROSEA_UBUNTU_2610 =
+    "https://distrosea.com/start/ubuntu-26.10-default/";
 
-  // Secret keyboard shortcut
+  // Capture phase gives the page the earliest opportunity to handle Ctrl+U.
   document.addEventListener("keydown", (event) => {
-    if (event.ctrlKey && event.key.toLowerCase() === "u") {
+    if (
+      event.ctrlKey &&
+      !event.altKey &&
+      !event.shiftKey &&
+      event.key.toLowerCase() === "u"
+    ) {
       event.preventDefault();
-      secret.style.display = "block";
+      event.stopImmediatePropagation();
+      window.location.assign(DISTROSEA_UBUNTU_2610);
     }
-
-    if (event.key === "Escape") {
-      secret.style.display = "none";
-    }
-  });
-
-  close.addEventListener("click", () => {
-    secret.style.display = "none";
-  });
+  }, true);
 })();
 </script>
 </body>

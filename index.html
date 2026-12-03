@@ -164,5 +164,53 @@
 </div>
 <script src="app.js?v=languages-2"></script>
 <script src="immersive.js"></script>
+  
+<!-- FoxPhantom203 Secret Easter Egg #1 -->
+<div id="secret-linux" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:#080808;
+">
+  <button id="close-linux" style="
+    position:absolute;
+    top:12px;
+    right:16px;
+    z-index:2;
+    padding:12px 20px;
+    cursor:pointer;
+  ">✕ Close Easter Egg</button>
+
+  <iframe
+    src="https://distrosea.com/view/ubuntu/"
+    title="Secret Ubuntu Linux Desktop"
+    style="width:100%;height:100%;border:0;"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<script>
+(() => {
+  const secret = document.getElementById("secret-linux");
+  const close = document.getElementById("close-linux");
+
+  // Secret keyboard shortcut
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && event.key.toLowerCase() === "u") {
+      event.preventDefault();
+      secret.style.display = "block";
+    }
+
+    if (event.key === "Escape") {
+      secret.style.display = "none";
+    }
+  });
+
+  close.addEventListener("click", () => {
+    secret.style.display = "none";
+  });
+})();
+</script>
 </body>
 </html>

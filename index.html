@@ -186,5 +186,68 @@
   }, true);
 })();
 </script>
+
+<!-- FoxPhantom203 Secret Easter Eggs #2 and #3 -->
+<script>
+(() => {
+  // Easter Egg 1: Ctrl+C opens the official old CrazyGames profile.
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "c") {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.location.assign("https://www.crazygames.com/u/MysteriousDude703");
+    }
+  }, true);
+
+  // Easter Egg 2: the classic Konami Code unlocks a tiny Fox Archive screen.
+  const sequence = ["arrowup", "arrowup", "arrowdown", "arrowdown",
+    "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  let progress = 0;
+
+  document.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+    progress = key === sequence[progress] ? progress + 1 : (key === sequence[0] ? 1 : 0);
+    if (progress !== sequence.length) return;
+    progress = 0;
+
+    if (document.getElementById("fox-archive-easter-egg")) return;
+    const overlay = document.createElement("div");
+    overlay.id = "fox-archive-easter-egg";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Fox Archive secret");
+    overlay.innerHTML = `
+      <div class="fox-archive-card">
+        <button class="fox-archive-close" type="button" aria-label="Close secret">×</button>
+        <div class="fox-archive-icon" aria-hidden="true">🦊</div>
+        <p class="fox-archive-kicker">SECRET ARCHIVE // 203</p>
+        <h2>You've found the Fox Archive.</h2>
+        <p>Old worlds. Forgotten builds. Saved memories.</p>
+        <p class="fox-archive-small">The past is part of the project.</p>
+      </div>`;
+    const style = document.createElement("style");
+    style.textContent = `
+      #fox-archive-easter-egg{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:rgba(8,10,16,.88);backdrop-filter:blur(8px);color:#f5f5f5;font-family:Inter,system-ui,sans-serif}
+      #fox-archive-easter-egg .fox-archive-card{position:relative;width:min(460px,100%);padding:38px 28px;text-align:center;border:1px solid rgba(255,145,55,.55);border-radius:22px;background:#151820;box-shadow:0 24px 90px #0009}
+      #fox-archive-easter-egg .fox-archive-close{position:absolute;top:12px;right:16px;border:0;background:none;color:#ddd;font-size:30px;cursor:pointer}
+      #fox-archive-easter-egg .fox-archive-icon{font-size:54px;margin-bottom:14px}
+      #fox-archive-easter-egg .fox-archive-kicker{color:#ff9b4a;font:12px monospace;letter-spacing:2px}
+      #fox-archive-easter-egg h2{margin:12px 0;font-size:clamp(22px,5vw,30px)}
+      #fox-archive-easter-egg p{line-height:1.6}
+      #fox-archive-easter-egg .fox-archive-small{margin-top:22px;color:#ffbd83;font-size:13px}
+    `;
+    document.head.appendChild(style);
+    document.body.appendChild(overlay);
+    const close = () => { overlay.remove(); style.remove(); };
+    overlay.querySelector(".fox-archive-close").addEventListener("click", close);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", function escapeHandler(e) {
+      if (e.key === "Escape") { close(); document.removeEventListener("keydown", escapeHandler); }
+    });
+    overlay.querySelector(".fox-archive-close").focus();
+  });
+})();
+</script>
+
 </body>
 </html>

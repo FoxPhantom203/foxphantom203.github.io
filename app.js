@@ -20,6 +20,7 @@
       styleScifi: 'Sci-Fi Dystopia',
       styleVoxel: 'Voxel',
       styleAurora: 'Aurora',
+      styleThirdOption: 'Third Option Theory',
       games: 'Games',
       email: 'Email',
       toggleCursor: 'Toggle Foxy Cursor',
@@ -230,7 +231,8 @@
         playful: 'stylePlayful',
         scifi: 'styleScifi',
         voxel: 'styleVoxel',
-        aurora: 'styleAurora'
+        aurora: 'styleAurora',
+        'third-option': 'styleThirdOption'
       };
       Array.from(styleSelect.options).forEach(function(opt) {
         const k = styleMap[opt.value];
@@ -310,7 +312,7 @@
 
   const styleSelect = document.getElementById('styleSelect');
   function applyStyle(name) {
-    const valid = ['default', 'playful', 'scifi', 'voxel', 'aurora'];
+    const valid = ['default', 'playful', 'scifi', 'voxel', 'aurora', 'third-option'];
     const style = valid.includes(name) ? name : 'default';
     document.body.setAttribute('data-style', style);
     if (styleSelect) styleSelect.value = style;

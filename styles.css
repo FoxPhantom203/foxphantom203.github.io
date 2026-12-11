@@ -52,3 +52,60 @@
 [data-style="third-option"] .links a.secondary{background:transparent;color:var(--text);border-color:rgba(103,232,249,.35)}
 [data-style="third-option"] .cursor-toggle{background:rgba(163,230,53,.12);border-color:rgba(163,230,53,.35);color:#c9f58b}
 [data-style="third-option"] .packed-btn,[data-style="third-option"] .overview-btn{border-color:rgba(163,230,53,.3)}
+
+
+/* GOING PAST INFINITY — a fictional clock simulation with accelerating time. */
+[data-style="going-infinity"]{
+  --bg:#080710;--surface:rgba(19,16,32,.94);--surface-2:rgba(29,23,48,.97);
+  --text:#f0eaff;--muted:#aaa0c4;--accent:#c084fc;--accent-2:#67e8f9;
+  --border:rgba(192,132,252,.25);--radius:.8rem;
+  --font-main:Inter,system-ui,sans-serif;--font-display:"Share Tech Mono",ui-monospace,monospace;
+  --orb-1:#8b5cf6;--orb-2:#22d3ee;--orb-3:#ec4899;
+  --bg-image:radial-gradient(ellipse at 15% 15%,rgba(139,92,246,.2),transparent 38%),radial-gradient(ellipse at 85% 75%,rgba(34,211,238,.13),transparent 42%),linear-gradient(145deg,#080710,#100b20 55%,#080710);
+}
+[data-style="going-infinity"] .orb{opacity:.38;filter:blur(90px);animation:infinityDrift 7s ease-in-out infinite alternate}
+[data-style="going-infinity"] .orb-2{animation-duration:4s;animation-delay:-2s}
+[data-style="going-infinity"] .orb-3{animation-duration:5.5s;animation-delay:-3s}
+@keyframes infinityDrift{from{transform:translate3d(-12px,8px,0) scale(.9)}to{transform:translate3d(24px,-20px,0) scale(1.22)}}
+[data-style="going-infinity"] .profile,
+[data-style="going-infinity"] .widget-container,
+[data-style="going-infinity"] .window{
+  background:rgba(15,12,27,.82);border-color:rgba(192,132,252,.22);
+  box-shadow:0 14px 48px rgba(0,0,0,.42),0 0 32px rgba(139,92,246,.08);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+[data-style="going-infinity"] h1{
+  background:linear-gradient(100deg,#c084fc,#67e8f9,#f0abfc,#c084fc);
+  background-size:240% auto;background-clip:text;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;animation:infinityGradient 5s linear infinite;
+}
+@keyframes infinityGradient{to{background-position:240% center}}
+[data-style="going-infinity"] .styles-label,
+[data-style="going-infinity"] .window-title,
+[data-style="going-infinity"] .widget-title{color:#d8b4fe}
+[data-style="going-infinity"] .style-select{background:#171126;border-color:rgba(192,132,252,.35);color:#f0eaff}
+[data-style="going-infinity"] .style-select:hover,
+[data-style="going-infinity"] .style-select:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,.14)}
+[data-style="going-infinity"] .avatar-wrap{border-color:#c084fc;box-shadow:0 0 0 5px rgba(103,232,249,.07),0 0 34px rgba(192,132,252,.25)}
+[data-style="going-infinity"] .window-header,
+[data-style="going-infinity"] .widget-header{background:linear-gradient(100deg,rgba(139,92,246,.17),rgba(34,211,238,.1),rgba(236,72,153,.12));border-bottom-color:rgba(192,132,252,.2)}
+[data-style="going-infinity"] .links a{background:linear-gradient(110deg,#c084fc,#67e8f9);color:#100b20}
+[data-style="going-infinity"] .links a.secondary{background:transparent;color:var(--text);border-color:rgba(192,132,252,.4)}
+[data-style="going-infinity"] .cursor-toggle{background:rgba(192,132,252,.14);border-color:rgba(192,132,252,.35);color:#e9d5ff}
+[data-style="going-infinity"] .clock{
+  color:#e9d5ff;font-family:"Share Tech Mono",monospace;letter-spacing:.04em;
+  text-shadow:0 0 10px rgba(192,132,252,.65),0 0 24px rgba(103,232,249,.24);
+  font-variant-numeric:tabular-nums;
+}
+[data-style="going-infinity"] .clock[data-phase="beyond"]{color:#67e8f9;text-shadow:0 0 12px rgba(103,232,249,.8),0 0 30px rgba(192,132,252,.45)}
+[data-style="going-infinity"] .clock[data-phase="infinite"]{font-size:1.5rem;color:#fff;text-shadow:0 0 18px #c084fc,0 0 38px #67e8f9}
+[data-style="going-infinity"] .packed-btn,
+[data-style="going-infinity"] .overview-btn{border-color:rgba(192,132,252,.35);background:rgba(19,16,32,.9)}
+[data-style="going-infinity"] .packed-menu,
+[data-style="going-infinity"] .overview-menu{background:rgba(15,12,27,.97);border-color:rgba(192,132,252,.25)}
+[data-style="going-infinity"] footer{color:#aaa0c4}
+[data-style="going-infinity"] footer a{color:#67e8f9}
+@media(prefers-reduced-motion:reduce){
+  [data-style="going-infinity"] .orb,
+  [data-style="going-infinity"] h1{animation:none}
+}

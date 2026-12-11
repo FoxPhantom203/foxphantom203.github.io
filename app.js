@@ -21,6 +21,7 @@
       styleVoxel: 'Voxel',
       styleAurora: 'Aurora',
       styleThirdOption: 'Third Option Theory',
+      styleGoingInfinity: 'Going past Infinity',
       games: 'Games',
       email: 'Email',
       toggleCursor: 'Toggle Foxy Cursor',
@@ -232,7 +233,8 @@
         scifi: 'styleScifi',
         voxel: 'styleVoxel',
         aurora: 'styleAurora',
-        'third-option': 'styleThirdOption'
+        'third-option': 'styleThirdOption',
+        'going-infinity': 'styleGoingInfinity'
       };
       Array.from(styleSelect.options).forEach(function(opt) {
         const k = styleMap[opt.value];
@@ -265,24 +267,65 @@
   }
 
   const clock = document.getElementById('clock');
+  const INFINITY_START_KEY = 'foxphantom-infinity-start';
   function tick(){
     if(!clock) return;
     const now = new Date();
-    const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const nextDayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
-    const elapsed = now.getTime() - dayStart;
-    const dayLength = nextDayStart - dayStart;
-    const customSeconds = Math.floor((elapsed / dayLength) * 36 * 60 * 60);
-    const hours = Math.floor(customSeconds / 3600);
-    const minutes = Math.floor((customSeconds % 3600) / 60);
-    const seconds = customSeconds % 60;
-    const pad = value => String(value).padStart(2, '0');
+    const style = document.body.getAttribute('data-style') || 'default';
     const lang = document.documentElement.lang || 'en';
     const locale = { en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', no: 'nb-NO', lt: 'lt-LT', ar: 'ar', ja: 'ja-JP', ko: 'ko-KR', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', la: 'la', cu: 'ru-RU', shx: 'en-GB', lol: 'en-US', 'en-AU': 'en-AU' }[lang] || 'en-US';
     const weekday = now.toLocaleDateString(locale, { weekday: 'short' });
-    clock.textContent = `${weekday} ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    const pad = value => String(value).padStart(2, '0');
+
+    if (style === 'going-infinity') {
+      let startedAt = 0;
+      try {
+        startedAt = Number(localStorage.getItem(INFINITY_START_KEY)) || 0;
+        if (!startedAt) {
+          startedAt = now.getTime();
+          localStorage.setItem(INFINITY_START_KEY, String(startedAt));
+        }
+      } catch (_) {
+        startedAt = startedAt || now.getTime();
+      }
+      const elapsed = Math.max(0, (now.getTime() - startedAt) / 1000);
+      // Exponential time dilation: the simulation's seconds accelerate continuously.
+      // The first milestone (1,500 simulated hours) arrives after roughly 12.5 real hours.
+      const acceleration = 0.00012;
+      const simulatedSeconds = (Math.exp(acceleration * elapsed) - 1) / acceleration;
+      if (!Number.isFinite(simulatedSeconds)) {
+        clock.textContent = weekday + ' ∞';
+        clock.dataset.phase = 'infinite';
+      } else {
+        const totalHours = Math.floor(simulatedSeconds / 3600);
+        const minutes = Math.floor((simulatedSeconds % 3600) / 60);
+        const seconds = Math.floor(simulatedSeconds % 60);
+        const timeText = totalHours.toLocaleString('en-US') + ':' + pad(minutes) + ':' + pad(seconds);
+        clock.textContent = weekday + ' ' + timeText + (totalHours >= 1500 ? ' · ∞' : ' · SIM');
+        clock.dataset.phase = totalHours >= 1500 ? 'beyond' : 'simulating';
+      }
+      return;
+    }
+
+    delete clock.dataset.phase;
+    if (style === 'third-option') {
+      const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const nextDayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+      const elapsed = now.getTime() - dayStart;
+      const dayLength = nextDayStart - dayStart;
+      const customSeconds = Math.floor((elapsed / dayLength) * 36 * 60 * 60);
+      const hours = Math.floor(customSeconds / 3600);
+      const minutes = Math.floor((customSeconds % 3600) / 60);
+      const seconds = customSeconds % 60;
+      clock.textContent = weekday + ' ' + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
+      return;
+    }
+
+    clock.textContent = now.toLocaleString(locale, {
+      hourCycle: 'h23', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
   }
-  tick(); setInterval(tick,1000);
+  tick(); setInterval(tick, 100);
 
   const widgetScroll = document.querySelector('.widget-scroll');
   const prevBtn = document.querySelector('.widget-nav-btn.prev');
@@ -322,7 +365,7 @@
 
   const styleSelect = document.getElementById('styleSelect');
   function applyStyle(name) {
-    const valid = ['default', 'playful', 'scifi', 'voxel', 'aurora', 'third-option'];
+    const valid = ['default', 'playful', 'scifi', 'voxel', 'aurora', 'third-option', 'going-infinity'];
     const style = valid.includes(name) ? name : 'default';
     document.body.setAttribute('data-style', style);
     if (styleSelect) styleSelect.value = style;

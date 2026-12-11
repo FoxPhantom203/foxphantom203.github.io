@@ -38,3 +38,17 @@
 [data-style="aurora"] .overview-menu{background:rgba(8,16,32,.96);border-color:rgba(77,255,195,.25);box-shadow:0 0 40px rgba(77,255,195,.12),0 16px 40px rgba(0,0,0,.55)}
 [data-style="aurora"] .overview-heading{color:#4dffc3}
 @media(max-width:520px){.overview-links{left:8.2rem}.overview-btn{padding:.55rem .75rem;font-size:.78rem}.overview-menu{min-width:210px}}
+
+/* THIRD OPTION THEORY — a deliberate third path, not a binary theme. */
+[data-style="third-option"]{--bg:#0d1110;--surface:rgba(22,30,25,.94);--surface-2:rgba(29,40,32,.97);--text:#e8f0e8;--muted:#9aab9c;--accent:#a3e635;--accent-2:#67e8f9;--border:rgba(163,230,53,.2);--radius:.65rem;--font-main:Inter,system-ui,sans-serif;--font-display:"Share Tech Mono",ui-monospace,monospace;--orb-1:#a3e635;--orb-2:#67e8f9;--orb-3:#c084fc;--bg-image:radial-gradient(ellipse at 15% 10%,rgba(163,230,53,.12),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(103,232,249,.1),transparent 42%),linear-gradient(145deg,#0d1110,#111a19)}
+[data-style="third-option"] .orb{opacity:.2;filter:blur(70px)}
+[data-style="third-option"] .profile,[data-style="third-option"] .widget-container,[data-style="third-option"] .window{box-shadow:0 12px 40px rgba(0,0,0,.3),0 0 0 1px rgba(163,230,53,.06)}
+[data-style="third-option"] h1{background:linear-gradient(100deg,#a3e635,#67e8f9,#c084fc);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+[data-style="third-option"] .style-select:focus,[data-style="third-option"] .style-select:hover{border-color:#a3e635;box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+[data-style="third-option"] .window-header{background:linear-gradient(90deg,rgba(163,230,53,.09),rgba(103,232,249,.07),rgba(192,132,252,.07))}
+[data-style="third-option"] .window-title,[data-style="third-option"] .widget-title{color:#a3e635}
+[data-style="third-option"] .avatar-wrap{border-color:#a3e635;box-shadow:0 0 0 4px rgba(103,232,249,.08),0 0 28px rgba(163,230,53,.14)}
+[data-style="third-option"] .links a{background:linear-gradient(110deg,#a3e635,#67e8f9);color:#101710}
+[data-style="third-option"] .links a.secondary{background:transparent;color:var(--text);border-color:rgba(103,232,249,.35)}
+[data-style="third-option"] .cursor-toggle{background:rgba(163,230,53,.12);border-color:rgba(163,230,53,.35);color:#c9f58b}
+[data-style="third-option"] .packed-btn,[data-style="third-option"] .overview-btn{border-color:rgba(163,230,53,.3)}

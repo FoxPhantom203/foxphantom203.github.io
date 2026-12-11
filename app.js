@@ -267,10 +267,20 @@
   const clock = document.getElementById('clock');
   function tick(){
     if(!clock) return;
-    const d = new Date();
+    const now = new Date();
+    const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const nextDayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+    const elapsed = now.getTime() - dayStart;
+    const dayLength = nextDayStart - dayStart;
+    const customSeconds = Math.floor((elapsed / dayLength) * 36 * 60 * 60);
+    const hours = Math.floor(customSeconds / 3600);
+    const minutes = Math.floor((customSeconds % 3600) / 60);
+    const seconds = customSeconds % 60;
+    const pad = value => String(value).padStart(2, '0');
     const lang = document.documentElement.lang || 'en';
     const locale = { en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', no: 'nb-NO', lt: 'lt-LT', ar: 'ar', ja: 'ja-JP', ko: 'ko-KR', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', la: 'la', cu: 'ru-RU', shx: 'en-GB', lol: 'en-US', 'en-AU': 'en-AU' }[lang] || 'en-US';
-    clock.textContent = d.toLocaleString(locale,{weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const weekday = now.toLocaleDateString(locale, { weekday: 'short' });
+    clock.textContent = `${weekday} ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
   tick(); setInterval(tick,1000);
 

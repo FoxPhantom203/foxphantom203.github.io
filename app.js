@@ -267,7 +267,132 @@
   }
 
   const clock = document.getElementById('clock');
-  const INFINITY_START_KEY = 'foxphantom-infinity-start';
+  const INFINITY_STATE_KEY = 'foxphantom-infinity-state-v2';
+  const INFINITY_DEFAULT_RATE = 1;
+  let infinityState = { elapsed: 0, anchor: Date.now(), rate: INFINITY_DEFAULT_RATE };
+
+  function readInfinityState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(INFINITY_STATE_KEY) || 'null');
+      if (saved && Number.isFinite(saved.elapsed) && saved.elapsed >= 0 &&
+          Number.isFinite(saved.anchor) && Number.isFinite(saved.rate) &&
+          saved.rate >= 0.01 && saved.rate <= 1000) {
+        infinityState = saved;
+      }
+    } catch (_) {}
+  }
+  function currentInfinityElapsed(now) {
+    return Math.max(0, infinityState.elapsed + ((now - infinityState.anchor) / 1000) * infinityState.rate);
+  }
+  function saveInfinityState(now) {
+    infinityState.elapsed = currentInfinityElapsed(now || Date.now());
+    infinityState.anchor = now || Date.now();
+    try { localStorage.setItem(INFINITY_STATE_KEY, JSON.stringify(infinityState)); } catch (_) {}
+  }
+  readInfinityState();
+
+  let infinityControls;
+  if (clock && clock.parentNode) {
+    infinityControls = document.createElement('section');
+    infinityControls.className = 'infinity-controls';
+    infinityControls.setAttribute('aria-label', 'Going past Infinity time controls');
+    infinityControls.innerHTML = `
+      <div class="infinity-controls-heading">TIME CONTROL <span>LOCAL SAVE</span></div>
+      <div class="infinity-speed-line">
+        <label for="infinitySpeed">Boost speed</label>
+        <input id="infinitySpeed" type="range" min="0.01" max="1000" step="0.01" value="1">
+        <div class="infinity-number-wrap"><input id="infinitySpeedNumber" type="number" min="0.01" max="1000" step="0.01" value="1" aria-label="Custom speed multiplier"><span>×</span></div>
+      </div>
+      <div class="infinity-actions">
+        <button type="button" id="infinityBoost">2× Boost</button>
+        <button type="button" id="infinityDefault">Default</button>
+        <button type="button" id="infinityExport">Export .time</button>
+        <button type="button" id="infinityImport">Load .time</button>
+        <input type="file" id="infinityFile" accept=".time,application/json" hidden>
+      </div>
+      <p class="infinity-save-note" id="infinitySaveNote">Progress saves automatically in this browser.</p>`;
+    clock.insertAdjacentElement('afterend', infinityControls);
+  }
+
+  const speedRange = document.getElementById('infinitySpeed');
+  const speedNumber = document.getElementById('infinitySpeedNumber');
+  const boostButton = document.getElementById('infinityBoost');
+  const defaultButton = document.getElementById('infinityDefault');
+  const exportButton = document.getElementById('infinityExport');
+  const importButton = document.getElementById('infinityImport');
+  const fileInput = document.getElementById('infinityFile');
+  const saveNote = document.getElementById('infinitySaveNote');
+
+  function setInfinityRate(value) {
+    const rate = Number(value);
+    if (!Number.isFinite(rate) || rate < 0.01 || rate > 1000) {
+      if (saveNote) saveNote.textContent = 'Choose a speed from 0.01× to 1,000×.';
+      return;
+    }
+    saveInfinityState(Date.now());
+    infinityState.rate = rate;
+    if (speedRange) speedRange.value = String(rate);
+    if (speedNumber) speedNumber.value = String(rate);
+    saveInfinityState(Date.now());
+    if (saveNote) saveNote.textContent = 'Speed set to ' + rate.toLocaleString('en-US') + '×. Progress saved.';
+  }
+  if (speedRange) speedRange.addEventListener('input', function() { setInfinityRate(this.value); });
+  if (speedNumber) {
+    speedNumber.addEventListener('change', function() { setInfinityRate(this.value); });
+    speedNumber.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') { setInfinityRate(this.value); this.blur(); }
+    });
+  }
+  if (boostButton) boostButton.addEventListener('click', function() { setInfinityRate(2); });
+  if (defaultButton) defaultButton.addEventListener('click', function() { setInfinityRate(INFINITY_DEFAULT_RATE); });
+
+  if (exportButton) exportButton.addEventListener('click', function() {
+    saveInfinityState(Date.now());
+    const payload = {
+      format: 'foxphantom-going-past-infinity-time',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      elapsed: infinityState.elapsed,
+      rate: infinityState.rate
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'going-past-infinity.time';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    if (saveNote) saveNote.textContent = 'Going past Infinity time exported.';
+  });
+  if (importButton && fileInput) importButton.addEventListener('click', function() { fileInput.click(); });
+  if (fileInput) fileInput.addEventListener('change', function() {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function() {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (data.format !== 'foxphantom-going-past-infinity-time' || data.version !== 1 ||
+            !Number.isFinite(data.elapsed) || data.elapsed < 0 ||
+            !Number.isFinite(data.rate) || data.rate < 0.01 || data.rate > 1000) {
+          throw new Error('This is not a valid Going past Infinity .time file.');
+        }
+        infinityState = { elapsed: data.elapsed, anchor: Date.now(), rate: data.rate };
+        saveInfinityState(Date.now());
+        if (speedRange) speedRange.value = String(infinityState.rate);
+        if (speedNumber) speedNumber.value = String(infinityState.rate);
+        if (saveNote) saveNote.textContent = 'Time loaded. Your imported progress is now saved here.';
+        tick();
+      } catch (error) {
+        if (saveNote) saveNote.textContent = error.message || 'Could not load this .time file.';
+      }
+      fileInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+
   function tick(){
     if(!clock) return;
     const now = new Date();
@@ -278,19 +403,7 @@
     const pad = value => String(value).padStart(2, '0');
 
     if (style === 'going-infinity') {
-      let startedAt = 0;
-      try {
-        startedAt = Number(localStorage.getItem(INFINITY_START_KEY)) || 0;
-        if (!startedAt) {
-          startedAt = now.getTime();
-          localStorage.setItem(INFINITY_START_KEY, String(startedAt));
-        }
-      } catch (_) {
-        startedAt = startedAt || now.getTime();
-      }
-      const elapsed = Math.max(0, (now.getTime() - startedAt) / 1000);
-      // Exponential time dilation: the simulation's seconds accelerate continuously.
-      // The first milestone (1,500 simulated hours) arrives after roughly 12.5 real hours.
+      const elapsed = currentInfinityElapsed(now.getTime());
       const acceleration = 0.00012;
       const simulatedSeconds = (Math.exp(acceleration * elapsed) - 1) / acceleration;
       if (!Number.isFinite(simulatedSeconds)) {
@@ -304,9 +417,15 @@
         clock.textContent = weekday + ' ' + timeText + (totalHours >= 1500 ? ' · PAST 1,500H' : ' · SIM');
         clock.dataset.phase = totalHours >= 1500 ? 'beyond' : 'simulating';
       }
+      if (infinityControls) {
+        infinityControls.classList.add('is-active');
+        if (speedRange && document.activeElement !== speedRange) speedRange.value = String(infinityState.rate);
+        if (speedNumber && document.activeElement !== speedNumber) speedNumber.value = String(infinityState.rate);
+      }
       return;
     }
 
+    if (infinityControls) infinityControls.classList.remove('is-active');
     delete clock.dataset.phase;
     if (style === 'third-option') {
       const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -325,8 +444,10 @@
       hourCycle: 'h23', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit'
     });
   }
-  tick(); setInterval(tick, 100);
-
+  tick();
+  setInterval(tick, 100);
+  setInterval(function() { saveInfinityState(Date.now()); }, 1000);
+  window.addEventListener('pagehide', function() { saveInfinityState(Date.now()); });
   const widgetScroll = document.querySelector('.widget-scroll');
   const prevBtn = document.querySelector('.widget-nav-btn.prev');
   const nextBtn = document.querySelector('.widget-nav-btn.next');

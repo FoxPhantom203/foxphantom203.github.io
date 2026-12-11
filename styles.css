@@ -109,3 +109,24 @@
   [data-style="going-infinity"] .orb,
   [data-style="going-infinity"] h1{animation:none}
 }
+
+
+/* GOING PAST INFINITY — portable time controls */
+.infinity-controls{display:none;width:min(100%,440px);margin:.75rem auto 0;padding:.8rem;border:1px solid rgba(192,132,252,.25);border-radius:.8rem;background:rgba(15,12,27,.82);color:#f0eaff;font:500 .78rem Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.infinity-controls.is-active{display:flex;flex-direction:column;gap:.65rem}
+.infinity-controls-heading{display:flex;justify-content:space-between;gap:.6rem;color:#d8b4fe;font:700 .68rem "Share Tech Mono",monospace;letter-spacing:.12em}
+.infinity-controls-heading span{color:#67e8f9;font-size:.6rem}
+.infinity-speed-line{display:grid;grid-template-columns:auto minmax(70px,1fr) 90px;align-items:center;gap:.55rem}
+.infinity-speed-line label{color:#c9bddf;font-size:.72rem}
+.infinity-speed-line input[type=range]{width:100%;accent-color:#c084fc;cursor:pointer}
+.infinity-number-wrap{display:flex;align-items:center;gap:.25rem;padding:.3rem .4rem;border:1px solid rgba(192,132,252,.28);border-radius:.45rem;background:#0b0914}
+.infinity-number-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:600 .75rem "Share Tech Mono",monospace}
+.infinity-number-wrap span{color:#67e8f9}
+.infinity-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.infinity-actions button{padding:.42rem .62rem;border:1px solid rgba(192,132,252,.3);border-radius:.45rem;background:rgba(192,132,252,.1);color:#eee5ff;font:600 .68rem Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.infinity-actions button:hover{background:rgba(103,232,249,.13);border-color:#67e8f9;transform:translateY(-1px)}
+.infinity-save-note{margin:0;color:#9f94b7;font-size:.65rem;line-height:1.45}
+@media(max-width:520px){.infinity-controls{padding:.65rem}.infinity-speed-line{grid-template-columns:1fr 84px}.infinity-speed-line label{grid-column:1/-1}}
+[data-style="voxel"] .infinity-controls{border-radius:0;border:3px solid #1a120c;background:#2e2218;color:#f0e6d2;box-shadow:4px 4px 0 #0d0a08}
+[data-style="voxel"] .infinity-controls button{border-radius:0;border:2px solid #1a120c;background:#5c4033;color:#f0e6d2}
+[data-style="aurora"] .infinity-controls{background:rgba(8,16,32,.94);border-color:rgba(77,255,195,.25);box-shadow:0 0 24px rgba(77,255,195,.08)}

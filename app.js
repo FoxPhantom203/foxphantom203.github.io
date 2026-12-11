@@ -301,7 +301,7 @@
         const minutes = Math.floor((simulatedSeconds % 3600) / 60);
         const seconds = Math.floor(simulatedSeconds % 60);
         const timeText = totalHours.toLocaleString('en-US') + ':' + pad(minutes) + ':' + pad(seconds);
-        clock.textContent = weekday + ' ' + timeText + (totalHours >= 1500 ? ' · ∞' : ' · SIM');
+        clock.textContent = weekday + ' ' + timeText + (totalHours >= 1500 ? ' · PAST 1,500H' : ' · SIM');
         clock.dataset.phase = totalHours >= 1500 ? 'beyond' : 'simulating';
       }
       return;

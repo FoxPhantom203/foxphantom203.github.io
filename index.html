@@ -133,25 +133,30 @@
   </aside>
   <div class="widget-container">
     <div class="widget-header">
-      <span class="widget-title" data-i18n="widgetsTitle">Foxor AI Widgets</span>
+      <div class="widget-header-left">
+        <span class="widget-title" data-i18n="widgetsTitle">Foxor AI Widgets</span>
+        <span class="widget-live"><span class="widget-live-dot" aria-hidden="true"></span><span class="widget-live-text" id="widgetStatus">All systems foxy</span></span>
+      </div>
       <div class="widget-nav">
         <button class="widget-nav-btn prev" aria-label="Previous">‹</button>
         <button class="widget-nav-btn next" aria-label="Next">›</button>
       </div>
     </div>
     <div class="widget-scroll">
-      <div class="window material-window"><div class="window-header material-header"><span class="window-title">Foxor AI</span><div class="window-controls"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content material-content" data-i18n="wFoxor">Chat with Foxor AI — open-source assistant</div></div>
-      <div class="window"><div class="window-header"><span class="window-title" data-i18n="games">Games</span><div class="window-controls"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wGames">Snake, Memory, Reaction, Clicker, Maze</div></div>
-      <div class="window"><div class="window-header"><span class="window-title" data-i18n="codeSamples">Code Samples</span><div class="window-controls"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content">Python, JavaScript, Rust, Go, Java</div></div>
-      <div class="window"><div class="window-header"><span class="window-title" data-i18n="projects">Projects</span><div class="window-controls"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wProjects">Web pages and creative builds</div></div>
-      <div class="window"><div class="window-header"><span class="window-title" data-i18n="about">About</span><div class="window-controls"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wAbout">FoxPhantom203 creative portfolio</div></div>
-      <div class="window"><div class="window-header"><span class="window-title" data-i18n="contact">Contact</span><div class="window-controls"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wContact">Email & GitHub for collaboration</div></div>
+      <div class="window" data-name="Foxor AI" tabindex="0"><div class="window-header material-header"><span class="window-title">Foxor AI</span><div class="window-controls"><span class="window-dot" data-dot="min" title="Minimize"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content material-content" data-i18n="wFoxor">Chat with Foxor AI — open-source assistant</div><div class="window-foot"><span class="window-foot-hint">Click to focus · ↻ live</span></div></div>
+      <div class="window" data-name="Games" tabindex="0"><div class="window-header"><span class="window-title" data-i18n="games">Games</span><div class="window-controls"><span class="window-dot" data-dot="min" title="Minimize"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wGames">Snake, Memory, Reaction, Clicker, Maze</div><div class="window-foot"><span class="window-foot-hint">Click to focus · ↻ live</span></div></div>
+      <div class="window" data-name="Code Samples" tabindex="0"><div class="window-header"><span class="window-title" data-i18n="codeSamples">Code Samples</span><div class="window-controls"><span class="window-dot" data-dot="min" title="Minimize"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content">Python, JavaScript, Rust, Go, Java</div><div class="window-foot"><span class="window-foot-hint">Click to focus · ↻ live</span></div></div>
+      <div class="window" data-name="Projects" tabindex="0"><div class="window-header"><span class="window-title" data-i18n="projects">Projects</span><div class="window-controls"><span class="window-dot" data-dot="min" title="Minimize"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wProjects">Web pages and creative builds</div><div class="window-foot"><span class="window-foot-hint">Click to focus · ↻ live</span></div></div>
+      <div class="window" data-name="About" tabindex="0"><div class="window-header"><span class="window-title" data-i18n="about">About</span><div class="window-controls"><span class="window-dot" data-dot="min" title="Minimize"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wAbout">FoxPhantom203 creative portfolio</div><div class="window-foot"><span class="window-foot-hint">Click to focus · ↻ live</span></div></div>
+      <div class="window" data-name="Contact" tabindex="0"><div class="window-header"><span class="window-title" data-i18n="contact">Contact</span><div class="window-controls"><span class="window-dot" data-dot="min" title="Minimize"></span><span class="window-dot"></span><span class="window-dot"></span></div></div><div class="window-content" data-i18n="wContact">Email & GitHub for collaboration</div><div class="window-foot"><span class="window-foot-hint">Click to focus · ↻ live</span></div></div>
     </div>
+    <div class="widget-dots" id="widgetDots" aria-label="Widget position"></div>
   </div>
   <div class="switch-vercel-wrap">
     <a class="switch-vercel-btn" id="switchVercel" href="https://foxphantom203-two.vercel.app" target="_blank" rel="noopener noreferrer">
       <svg class="vercel-mark" viewBox="0 0 76 65" aria-hidden="true"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
       <span data-i18n="switchVercel">Switch To Vercel</span>
+      <span class="vercel-arrow" aria-hidden="true">→</span>
     </a>
     <a class="switch-vercel-btn switch-hatchable-btn" id="switchHatchable" href="https://foxphantom203.hatchable.site/?_hbpvclear=1" target="_blank" rel="noopener noreferrer">
       <span>Switch to Hatchable</span>
@@ -164,7 +169,7 @@
     foxphantom203.github.io
   </footer>
 </div>
-<script src="app.js?v=infinity-time-files-1"></script>
+<script src="app.js?v=widget-refresh-1"></script>
 <script src="immersive.js"></script>
   
 <!-- FoxPhantom203 Secret Easter Egg #1: direct DistroSea redirect -->

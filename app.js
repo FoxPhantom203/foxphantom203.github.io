@@ -523,3 +523,106 @@
     });
   }
 })();
+
+/* ===== Unified widget interactivity ===== */
+(function(){
+  const widgetScroll = document.querySelector('.widget-scroll');
+  if (!widgetScroll) return;
+  const windows = Array.from(widgetScroll.querySelectorAll('.window'));
+  const statusEl = document.getElementById('widgetStatus');
+  const dotsWrap = document.getElementById('widgetDots');
+
+  /* rotating live status line */
+  const statuses = [
+    'All systems foxy',
+    '6 widgets online',
+    'Foxor AI ready to chat',
+    'Open source · fork it',
+    'New: Switch To Vercel',
+    'Built with 🦊 by FoxPhantom203'
+  ];
+  if (statusEl) {
+    let idx = 0;
+    setInterval(function() {
+      idx = (idx + 1) % statuses.length;
+      statusEl.classList.add('is-fading');
+      setTimeout(function() {
+        statusEl.textContent = statuses[idx];
+        statusEl.classList.remove('is-fading');
+      }, 350);
+    }, 4200);
+  }
+
+  /* progress dots under the scroller */
+  let dots = [];
+  if (dotsWrap) {
+    dots = windows.map(function(win, i) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'widget-dot';
+      dot.setAttribute('aria-label', 'Go to widget ' + (win.dataset.name || (i + 1)));
+      dot.addEventListener('click', function() {
+        win.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+        setActive(win);
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+  }
+
+  function setActive(win) {
+    windows.forEach(function(w) { w.classList.toggle('is-active', w === win); });
+    const i = windows.indexOf(win);
+    dots.forEach(function(d, j) { d.classList.toggle('is-on', j === i); });
+  }
+
+  function currentIndex() {
+    const i = Math.round(widgetScroll.scrollLeft / (widgetScroll.scrollWidth / windows.length));
+    return Math.min(windows.length - 1, Math.max(0, i));
+  }
+
+  function syncDots() {
+    const i = currentIndex();
+    dots.forEach(function(d, j) { d.classList.toggle('is-on', j === i); });
+  }
+
+  windows.forEach(function(win) {
+    win.addEventListener('click', function(e) {
+      if (e.target.closest('[data-dot="min"]')) return;
+      setActive(win);
+      win.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    });
+    win.addEventListener('keydown', function(e) {
+      const i = windows.indexOf(win);
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setActive(win);
+      } else if (e.key === 'ArrowRight' && i < windows.length - 1) {
+        e.preventDefault();
+        windows[i + 1].focus();
+        windows[i + 1].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        setActive(windows[i + 1]);
+      } else if (e.key === 'ArrowLeft' && i > 0) {
+        e.preventDefault();
+        windows[i - 1].focus();
+        windows[i - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        setActive(windows[i - 1]);
+      } else if (e.key === 'Escape') {
+        win.classList.remove('is-active', 'is-min');
+      }
+    });
+  });
+
+  /* traffic-light dots: the red one minimizes / restores */
+  windows.forEach(function(win) {
+    const minDot = win.querySelector('[data-dot="min"]');
+    if (!minDot) return;
+    minDot.addEventListener('click', function(e) {
+      e.stopPropagation();
+      win.classList.toggle('is-min');
+    });
+  });
+
+  if (dotsWrap) widgetScroll.addEventListener('scroll', syncDots, { passive: true });
+  if (dots.length) syncDots();
+})();
